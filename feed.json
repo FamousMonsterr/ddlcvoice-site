@@ -18,6 +18,21 @@
  ],
  "items": [
   {
+   "id": "https://famousmonsterr.github.io/ddlc/what-we-know/ru",
+   "url": "https://famousmonsterr.github.io/ddlcvoice-site/#post-what-we-know-ru",
+   "title": "Что известно о Doki Doki Literature Club",
+   "language": "ru",
+   "content_html": "<p>Четыре девушки, их стихи и все реплики существуют только текстом. В бесплатной оригинальной версии озвучены лишь одна фраза и финальная песня в титрах. Фанаты записали много озвученных прохождений для YouTube, в том числе на английском и русском, но единого мода, который озвучивает всю игру внутри самой игры, нет. Бесплатная версия существует только с английским текстом и сделана на Ren&#x27;Py, движке со встроенной поддержкой озвучки. В DDLC Plus двенадцать официальных языков, и работает она на Unity. Состав голосов маленький, всего четыре главных героини, текста умеренно, поэтому игра одна из самых простых для озвучки и одна из самых известных. У Team Salvato, авторов игры, есть собственные правила для фанатских работ. Можно ли выпускать озвучку, решают эти правила, и ничего не выйдет раньше, чем этот вопрос будет решён.</p>",
+   "date_published": "2026-12-19T12:00:00Z",
+   "tags": [
+    "game:ddlc",
+    "lang:ru",
+    "type:status",
+    "ai-generated",
+    "fan-mod"
+   ]
+  },
+  {
    "id": "https://famousmonsterr.github.io/ddlc/page-opened/ru",
    "url": "https://famousmonsterr.github.io/ddlcvoice-site/#post-page-opened-ru",
    "title": "Открылась страница проекта",
@@ -27,6 +42,21 @@
    "tags": [
     "game:ddlc",
     "lang:ru",
+    "type:status",
+    "ai-generated",
+    "fan-mod"
+   ]
+  },
+  {
+   "id": "https://famousmonsterr.github.io/ddlc/what-we-know/en",
+   "url": "https://famousmonsterr.github.io/ddlcvoice-site/#post-what-we-know-en",
+   "title": "What we know about Doki Doki Literature Club",
+   "language": "en",
+   "content_html": "<p>Four girls, their poems and every line of dialogue exist only as text. In the free original the only voiced moment is one line and the final song in the credits. Fans have recorded many voiced playthroughs for YouTube, in English and in Russian among others, but there is no single voice mod that covers the whole game inside the game itself. The free version exists only with an English text and is built on Ren&#x27;Py, an engine with built-in voice support. DDLC Plus has twelve official languages and runs on Unity. The cast is small, four key voices, and the text is moderate in length, which makes this game one of the simplest to voice and one of the most widely known. Team Salvato, the authors of the game, have their own rules for fan works. Whether a voice-over can be released is decided by those rules, so nothing comes out before that is settled.</p>",
+   "date_published": "2026-12-19T12:00:00Z",
+   "tags": [
+    "game:ddlc",
+    "lang:en",
     "type:status",
     "ai-generated",
     "fan-mod"

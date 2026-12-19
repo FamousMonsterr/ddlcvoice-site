@@ -6,11 +6,25 @@
 <atom:link href="https://famousmonsterr.github.io/ddlcvoice-site/feed-ru.xml" rel="self" type="application/rss+xml"/>
 <description>Doki Doki Literature Club has no voice acting except one song in the credits. Four girls carry the whole story, which keeps the project compact.</description>
 <language>ru</language>
-<lastBuildDate>Sat, 19 Dec 2026 12:58:35 +0000</lastBuildDate>
+<lastBuildDate>Sat, 19 Dec 2026 13:07:18 +0000</lastBuildDate>
 <generator>FamousMonsterr site builder</generator>
 <category>game:ddlc</category>
 <category>ai-generated</category>
 <category>fan-mod</category>
+<item>
+<title>Что известно о Doki Doki Literature Club</title>
+<link>https://famousmonsterr.github.io/ddlcvoice-site/#post-what-we-know-ru</link>
+<guid isPermaLink="false">https://famousmonsterr.github.io/ddlc/what-we-know/ru</guid>
+<pubDate>Sat, 19 Dec 2026 12:00:00 +0000</pubDate>
+<dc:language>ru</dc:language>
+<category>game:ddlc</category>
+<category>lang:ru</category>
+<category>type:status</category>
+<category>ai-generated</category>
+<category>fan-mod</category>
+<description>Четыре девушки, их стихи и все реплики существуют только текстом. В бесплатной оригинальной версии озвучены лишь одна фраза и финальная песня в титрах. Фанаты записали много озвученных прохождений для YouTube, в том числе на английском и русском, но единого мода, который озвучивает всю игру внутри самой игры, нет. Бесплатная версия существует только с английским текстом и сделана на Ren&amp;#x27;Py, движке со встроенной поддержкой озвучки. В DDLC Plus двенадцать официальных языков, и работает она на Unity. Состав голосов маленький, всего четыре главных героини, текста умеренно, поэтому игра одна из самых простых для озвучки и одна из самых известных. У Team Salvato, авторов игры, есть собственные правила для фанатских работ. Можно ли выпускать озвучку, решают эти правила, и ничего не выйдет раньше, чем этот вопрос будет решён.</description>
+<content:encoded><![CDATA[<p>Четыре девушки, их стихи и все реплики существуют только текстом. В бесплатной оригинальной версии озвучены лишь одна фраза и финальная песня в титрах. Фанаты записали много озвученных прохождений для YouTube, в том числе на английском и русском, но единого мода, который озвучивает всю игру внутри самой игры, нет. Бесплатная версия существует только с английским текстом и сделана на Ren&#x27;Py, движке со встроенной поддержкой озвучки. В DDLC Plus двенадцать официальных языков, и работает она на Unity. Состав голосов маленький, всего четыре главных героини, текста умеренно, поэтому игра одна из самых простых для озвучки и одна из самых известных. У Team Salvato, авторов игры, есть собственные правила для фанатских работ. Можно ли выпускать озвучку, решают эти правила, и ничего не выйдет раньше, чем этот вопрос будет решён.</p>]]></content:encoded>
+</item>
 <item>
 <title>Открылась страница проекта</title>
 <link>https://famousmonsterr.github.io/ddlcvoice-site/#post-page-opened-ru</link>
