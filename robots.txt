@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://famousmonsterr.github.io/ddlcvoice-site/sitemap.xml
