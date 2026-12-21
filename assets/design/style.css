@@ -1,0 +1,1664 @@
+/* Doki Doki Literature Club - оформление страницы проекта.
+   Открытая тетрадь, перо, лепестки вишни у солнечного окна и мягкий дневной свет
+   литературного клуба. Ведущий оттенок - вишнёво-розовый (hue: 320) на тёплой
+   разлинованной бумаге с аккуратными полями. Все стили ограничены body.dd-page и .dd-. */
+
+body.dd-page {
+  --paper: #fcf8f3;
+  --paper-deep: #f4ece4;
+  --card: #fffdfa;
+  --ink: #32242c;
+  --ink-soft: #5c4854;
+  --ink-faint: #735c69;
+  --line: #e4d3d9;
+  --accent: #a8386b;
+  --accent-deep: #862954;
+  --moss: #3b6956;
+
+  --dd-rule: rgba(146, 170, 204, 0.24);
+  --dd-margin: rgba(206, 98, 138, 0.38);
+
+  --dd-petal: #f2b8cb;
+  --dd-petal-soft: #fcebf1;
+  --dd-petal-line: #d17596;
+  --dd-lilac: #cbbce8;
+  --dd-lilac-soft: #f2eefb;
+  --dd-lilac-line: #8b76b8;
+  --dd-mint: #b7decb;
+  --dd-mint-soft: #eaf6f0;
+  --dd-mint-line: #568f75;
+  --dd-peach: #f4cda6;
+  --dd-peach-soft: #fdf2e4;
+  --dd-peach-line: #c48348;
+
+  --dd-eve: #2d2230;
+  --dd-eve-deep: #221925;
+  --dd-eve-ink: #fbf4ef;
+  --dd-eve-soft: #dfd2dc;
+  --dd-brass: #ebc478;
+
+  --dd-round: 14px;
+  --dd-sheet-shadow: 0 3px 0 rgba(168, 56, 107, 0.08), 0 10px 24px rgba(50, 36, 44, 0.06);
+  --dd-margin-bg: linear-gradient(90deg, transparent 15px, var(--dd-margin) 15px 16.5px, transparent 16.5px);
+}
+
+/* Ограничиваем базовые правила ссылок и фокуса, чтобы не перебивать панель .net и кнопки. */
+.dd-page :where(.dd-top, #main, .foot) a:not(.button):not(.dd-chip) {
+  color: var(--ink);
+}
+
+.dd-page :where(.dd-top, #main, .foot) a:not(.button):not(.dd-chip):hover {
+  color: var(--accent-deep);
+}
+
+.dd-page :where(.dd-top, #main, .foot) :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* --- шапка --- */
+
+.dd-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(252, 248, 243, 0.96);
+  border-bottom: 1.5px solid var(--line);
+  box-shadow: 0 2px 10px rgba(50, 36, 44, 0.05);
+}
+
+.dd-top .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 68px;
+}
+
+.dd-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 6px 4px 2px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+  flex: none;
+}
+
+.dd-brand svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dd-brand-arrow {
+  width: 16px;
+  height: 16px;
+  color: var(--ink-soft);
+}
+
+.dd-brand-badge {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1.5px solid var(--dd-petal-line);
+  background: var(--dd-petal-soft);
+  color: var(--accent);
+  box-shadow: 0 2px 0 rgba(168, 56, 107, 0.14);
+  transition: background-color 180ms var(--ease), transform 180ms var(--ease);
+}
+
+.dd-brand-badge svg {
+  width: 18px;
+  height: 18px;
+}
+
+.dd-brand:hover .dd-brand-badge {
+  background: var(--dd-lilac-soft);
+  transform: translateY(-1px);
+}
+
+.dd-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  margin-right: var(--space-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.dd-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  color: var(--ink-soft);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
+}
+
+.dd-nav a:hover {
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--dd-petal-soft);
+}
+
+.dd-nav a[aria-current="true"] {
+  color: var(--accent-deep);
+  background: var(--dd-petal-soft);
+  border-color: var(--dd-petal-line);
+  text-decoration: none;
+}
+
+body.dd-page .lang {
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  box-shadow: 0 2px 0 rgba(50, 36, 44, 0.06);
+}
+
+body.dd-page .lang a,
+body.dd-page .lang span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  min-width: 44px;
+  padding: 6px 12px;
+  color: var(--ink-soft);
+}
+
+body.dd-page .lang a:hover {
+  background: var(--dd-petal-soft);
+  color: var(--ink);
+}
+
+body.dd-page .lang [aria-current] {
+  background: var(--accent);
+  color: var(--card);
+}
+
+/* --- кнопки --- */
+
+body.dd-page .button {
+  min-height: 46px;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--accent-deep);
+  background: var(--accent);
+  color: var(--card);
+  box-shadow: 0 3px 0 rgba(134, 41, 84, 0.24);
+  transition: transform 160ms var(--ease), background-color 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+
+body.dd-page .button:hover {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: var(--card);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 rgba(134, 41, 84, 0.26);
+}
+
+body.dd-page .button:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(134, 41, 84, 0.22);
+}
+
+body.dd-page .button.ghost {
+  background: var(--card);
+  border-color: var(--dd-petal-line);
+  color: var(--ink);
+  box-shadow: 0 2px 0 rgba(50, 36, 44, 0.08);
+}
+
+body.dd-page .button.ghost:hover {
+  background: var(--dd-petal-soft);
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+/* --- первый экран --- */
+
+.dd-opening {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 14% 12%, rgba(255, 245, 224, 0.92), transparent 52%),
+    radial-gradient(ellipse at 86% 26%, rgba(242, 184, 203, 0.34), transparent 50%),
+    repeating-linear-gradient(180deg, transparent 0 31px, var(--dd-rule) 31px 32px),
+    linear-gradient(180deg, #fdf5ef 0%, #faf0f3 58%, #fcf8f3 100%);
+}
+
+.dd-opening .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+  gap: var(--space-7);
+  align-items: center;
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-7);
+}
+
+.dd-hero-copy h1 {
+  font-size: clamp(34px, 4.6vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  margin: var(--space-4) 0 var(--space-5);
+  color: var(--ink);
+  max-width: 17ch;
+}
+
+.dd-hero-lead {
+  max-width: 54ch;
+  color: var(--ink-soft);
+}
+
+body.dd-page .chip.dd-status-chip {
+  border: 1.5px solid var(--dd-petal-line);
+  border-radius: var(--radius-pill);
+  background: var(--dd-petal-soft);
+  color: var(--ink);
+}
+
+.dd-unofficial {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.dd-petal-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dd-petal-dots i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(50, 36, 44, 0.25);
+}
+
+.dd-dot-petal { background: var(--dd-petal); }
+.dd-dot-lilac { background: var(--dd-lilac); }
+.dd-dot-mint { background: var(--dd-mint); }
+.dd-dot-peach { background: var(--dd-peach); }
+
+body.dd-page .callout {
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5) var(--space-4) 30px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--dd-round);
+  background-color: var(--card);
+  background-image: var(--dd-margin-bg);
+  box-shadow: var(--dd-sheet-shadow);
+}
+
+.dd-hero-actions {
+  margin-top: var(--space-6);
+}
+
+.dd-hero-art {
+  position: relative;
+  margin: 0;
+  padding: 0 6px 26px 0;
+}
+
+.dd-hero-frame {
+  position: relative;
+  aspect-ratio: 1676 / 1372;
+  padding: 10px;
+  border-radius: 16px;
+  border: 1.5px solid var(--dd-petal-line);
+  background: var(--card);
+  box-shadow:
+    0 4px 0 #fffdfa,
+    0 7px 0 var(--line),
+    0 16px 32px rgba(50, 36, 44, 0.11);
+}
+
+.dd-hero-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 54%;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  display: block;
+}
+
+.dd-ribbon {
+  position: absolute;
+  top: -10px;
+  right: 26px;
+  width: 24px;
+  height: 46px;
+  background: linear-gradient(180deg, #b84479 0%, var(--accent) 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  box-shadow: 0 4px 10px rgba(134, 41, 84, 0.25);
+  z-index: 2;
+}
+
+.dd-note-tag {
+  position: absolute;
+  left: -12px;
+  bottom: 0;
+  max-width: calc(100% + 12px);
+  padding: 10px 18px 10px 26px;
+  border: 1.5px solid var(--dd-petal-line);
+  border-radius: 12px;
+  background-color: var(--card);
+  background-image: linear-gradient(90deg, transparent 11px, var(--dd-margin) 11px 12.5px, transparent 12.5px);
+  color: var(--ink);
+  box-shadow: 0 4px 12px rgba(50, 36, 44, 0.1);
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  transform: rotate(-1.6deg);
+}
+
+.dd-page-edge {
+  display: block;
+  width: 100%;
+  height: 62px;
+}
+
+.dd-edge-back {
+  fill: #f0e3ea;
+}
+
+.dd-edge-front {
+  fill: var(--paper);
+}
+
+.dd-edge-line {
+  fill: none;
+  stroke: var(--dd-petal-line);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.dd-edge-spine {
+  stroke: var(--line);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.dd-edge-petal {
+  fill: var(--dd-petal);
+  stroke: rgba(50, 36, 44, 0.35);
+  stroke-width: 1.2;
+}
+
+.dd-edge-petal-soft {
+  fill: var(--dd-petal-soft);
+  stroke: rgba(209, 117, 150, 0.5);
+  stroke-width: 1.2;
+}
+
+/* --- три числа --- */
+
+.dd-stats-wrap {
+  position: relative;
+  z-index: 1;
+  margin-top: -18px;
+  padding-bottom: var(--space-6);
+}
+
+.dd-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.dd-stat {
+  padding: var(--space-5) var(--space-5) var(--space-5) 30px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--dd-round);
+  background-color: var(--card);
+  background-image: var(--dd-margin-bg);
+  box-shadow: var(--dd-sheet-shadow);
+}
+
+.dd-stat-petal {
+  border-top: 4px solid var(--dd-petal-line);
+}
+
+.dd-stat-lilac {
+  border-top: 4px solid var(--dd-lilac-line);
+}
+
+.dd-stat-mint {
+  border-top: 4px solid var(--dd-mint-line);
+}
+
+.dd-stat small {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.dd-stat strong {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 56px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.dd-stat span {
+  display: block;
+  margin-top: var(--space-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* --- разделитель --- */
+
+.dd-divider {
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-5) 0;
+  color: var(--line);
+}
+
+.dd-divider svg {
+  width: 100%;
+  max-width: 640px;
+  height: 28px;
+  margin: 0 auto;
+}
+
+.dd-div-petal {
+  fill: var(--dd-petal);
+  stroke: var(--dd-petal-line);
+  stroke-width: 1.2;
+}
+
+.dd-div-nib {
+  fill: var(--dd-brass);
+  stroke: var(--ink);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+/* --- разделы --- */
+
+.dd-section {
+  padding: var(--space-8) 0;
+}
+
+.dd-section + .dd-section {
+  border-top: 0;
+}
+
+.dd-band-soft {
+  background:
+    repeating-linear-gradient(180deg, transparent 0 29px, var(--dd-rule) 29px 30px),
+    var(--paper-deep);
+  border-top: 1.5px solid var(--line);
+  border-bottom: 1.5px solid var(--line);
+}
+
+body.dd-page .eyebrow {
+  display: inline-flex;
+  width: fit-content;
+  padding: 3px 12px;
+  border: 1.5px solid var(--dd-petal-line);
+  border-radius: var(--radius-pill);
+  background: var(--dd-petal-soft);
+  color: var(--accent-deep);
+  letter-spacing: 0.08em;
+}
+
+body.dd-page .section-head {
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+body.dd-page .section-head h2 {
+  max-width: 24ch;
+  color: var(--ink);
+}
+
+.dd-with-art {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+  align-items: center;
+  gap: var(--space-7);
+}
+
+.dd-head-copy {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.dd-section-art {
+  width: 100%;
+  height: auto;
+  padding: 8px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  box-shadow:
+    0 3px 0 #fffdfa,
+    0 6px 0 var(--line),
+    0 10px 24px rgba(50, 36, 44, 0.08);
+}
+
+/* --- плашки --- */
+
+.dd-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 3px 11px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  font-family: var(--font-ui);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.dd-pill-petal {
+  border-color: var(--dd-petal-line);
+  background: var(--dd-petal-soft);
+}
+
+.dd-pill-lilac {
+  border-color: var(--dd-lilac-line);
+  background: var(--dd-lilac-soft);
+}
+
+.dd-pill-mint {
+  border-color: var(--dd-mint-line);
+  background: var(--dd-mint-soft);
+}
+
+.dd-disclosure {
+  margin-top: var(--space-6);
+  max-width: var(--measure);
+  padding: var(--space-3) var(--space-4);
+  border: 1.5px dashed var(--dd-petal-line);
+  border-radius: 12px;
+  background: rgba(255, 253, 250, 0.8);
+  color: var(--ink-soft);
+}
+
+/* --- демо --- */
+
+.dd-demo-box {
+  border: 1.5px solid var(--line);
+  border-radius: var(--dd-round);
+  background-color: var(--card);
+  background-image: var(--dd-margin-bg);
+  padding: var(--space-6) var(--space-6) var(--space-6) 32px;
+  box-shadow: var(--dd-sheet-shadow);
+}
+
+.dd-demo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+}
+
+.dd-demo-text {
+  margin-top: var(--space-3);
+}
+
+.dd-facts-grid {
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.dd-tile {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: var(--space-4) var(--space-4) var(--space-4) 46px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--dd-round);
+  background: var(--card);
+  box-shadow: 0 2px 0 rgba(50, 36, 44, 0.05);
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.dd-tile::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 20px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50% 0 50% 50%;
+  transform: rotate(-45deg);
+  border: 1.5px solid rgba(50, 36, 44, 0.25);
+}
+
+.dd-tile strong {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dd-tile-petal {
+  background: var(--dd-petal-soft);
+  border-color: var(--dd-petal-line);
+}
+.dd-tile-petal::before { background: var(--dd-petal); }
+
+.dd-tile-lilac {
+  background: var(--dd-lilac-soft);
+  border-color: var(--dd-lilac-line);
+}
+.dd-tile-lilac::before { background: var(--dd-lilac); }
+
+.dd-tile-mint {
+  background: var(--dd-mint-soft);
+  border-color: var(--dd-mint-line);
+}
+.dd-tile-mint::before { background: var(--dd-mint); }
+
+/* --- видео --- */
+
+.dd-videos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.dd-video-card {
+  border: 1.5px solid var(--line);
+  border-radius: var(--dd-round);
+  overflow: hidden;
+  background: var(--card);
+  box-shadow: var(--dd-sheet-shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+.dd-video-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--dd-petal-soft);
+  border-bottom: 1.5px solid var(--line);
+  overflow: hidden;
+}
+
+.dd-video-stage svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dd-stage-badge {
+  position: absolute;
+  left: var(--space-4);
+  top: var(--space-4);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--dd-petal-line);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dd-video-body {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.dd-video-body .dd-pill {
+  margin-top: auto;
+}
+
+/* --- поддержка и карточки --- */
+
+.dd-fund-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.dd-card {
+  position: relative;
+  border: 1.5px solid var(--line);
+  border-radius: var(--dd-round);
+  background-color: var(--card);
+  background-image: var(--dd-margin-bg);
+  padding: var(--space-5) var(--space-5) var(--space-5) 30px;
+  box-shadow: var(--dd-sheet-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.dd-card-featured {
+  border-top: 5px solid var(--accent);
+}
+
+.dd-card .dd-chips {
+  margin-top: auto;
+  padding-top: var(--space-1);
+}
+
+.dd-share {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+  padding: var(--space-6);
+  border: 1.5px solid var(--dd-petal-line);
+  border-radius: var(--dd-round);
+  background: var(--dd-petal-soft);
+  box-shadow: 0 3px 0 rgba(168, 56, 107, 0.09);
+}
+
+.dd-share-col {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  min-width: 0;
+}
+
+.dd-share-col + .dd-share-col {
+  border-left: 1.5px dashed var(--dd-petal-line);
+  padding-left: var(--space-6);
+}
+
+.dd-share .eyebrow {
+  background: var(--card);
+}
+
+.dd-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.dd-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--dd-petal-line);
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 2px 0 rgba(50, 36, 44, 0.08);
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 160ms var(--ease), background-color 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+.dd-chip:hover {
+  background: var(--dd-lilac-soft);
+  border-color: var(--dd-lilac-line);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.dd-chip-strong {
+  background: var(--accent);
+  border-color: var(--accent-deep);
+  color: var(--card);
+}
+
+.dd-chip-strong:hover {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: var(--card);
+}
+
+.dd-chip.is-copied {
+  background: var(--moss);
+  border-color: var(--moss);
+  color: var(--card);
+}
+
+/* поддержка студии: общие данные сети и цель по игре из реестра */
+.dd-support {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  margin-top: var(--space-6);
+  padding: var(--space-5) var(--space-6) var(--space-5) 32px;
+  border: 1.5px solid var(--dd-petal-line);
+  border-top: 5px solid var(--accent);
+  border-radius: var(--dd-round);
+  background-color: var(--card);
+  background-image: var(--dd-margin-bg);
+  box-shadow: var(--dd-sheet-shadow);
+}
+
+.dd-support-copy {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.dd-support-copy .eyebrow {
+  background: var(--dd-lilac-soft);
+  border-color: var(--dd-lilac-line);
+  color: var(--ink);
+}
+
+.dd-support .dd-chips {
+  margin-top: 0;
+}
+
+/* --- состояние и таблица языков --- */
+
+.dd-status-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.dd-list-card {
+  gap: var(--space-2);
+}
+
+.dd-facts li {
+  padding-left: 26px;
+}
+
+.dd-facts li::before {
+  top: 0.45em;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50% 0 50% 50%;
+  transform: rotate(-45deg);
+  border: 1px solid rgba(50, 36, 44, 0.25);
+  background: var(--dd-petal);
+}
+
+.dd-facts li:nth-child(4n + 2)::before {
+  background: var(--dd-lilac);
+}
+
+.dd-facts li:nth-child(4n + 3)::before {
+  background: var(--dd-mint);
+}
+
+.dd-facts li:nth-child(4n + 4)::before {
+  background: var(--dd-peach);
+}
+
+.dd-lang-summary {
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5) var(--space-4) 30px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--dd-round);
+  background-color: var(--card);
+  background-image: var(--dd-margin-bg);
+}
+
+body.dd-page .kv dt {
+  color: var(--moss);
+}
+
+.dd-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-top: var(--space-6);
+  border: 1.5px solid var(--line);
+  border-radius: var(--dd-round);
+  background: var(--card);
+  box-shadow: var(--dd-sheet-shadow);
+  padding: var(--space-4) var(--space-5);
+}
+
+.dd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+  font-family: var(--font-ui);
+}
+
+.dd-table caption {
+  text-align: left;
+  font-size: var(--text-small);
+  color: var(--ink-soft);
+  padding-bottom: var(--space-3);
+  caption-side: top;
+}
+
+.dd-table th {
+  text-align: left;
+  font-size: var(--text-caption);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  border-bottom: 2px solid var(--dd-petal-line);
+}
+
+.dd-table td {
+  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  border-bottom: 1px solid var(--dd-rule);
+  vertical-align: middle;
+  color: var(--ink);
+}
+
+.dd-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.dd-native {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dd-sub-name {
+  display: block;
+  font-size: var(--text-caption);
+  color: var(--ink-soft);
+}
+
+/* --- голоса --- */
+
+.dd-faces {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.dd-faces li {
+  padding: var(--space-5);
+  border: 1.5px solid var(--line);
+  border-radius: var(--dd-round);
+  box-shadow: 0 3px 0 rgba(50, 36, 44, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.dd-face-petal {
+  background: var(--dd-petal-soft);
+  border-color: var(--dd-petal-line);
+  border-top: 4px solid var(--dd-petal-line);
+}
+
+.dd-face-lilac {
+  background: var(--dd-lilac-soft);
+  border-color: var(--dd-lilac-line);
+  border-top: 4px solid var(--dd-lilac-line);
+}
+
+.dd-face-mint {
+  background: var(--dd-mint-soft);
+  border-color: var(--dd-mint-line);
+  border-top: 4px solid var(--dd-mint-line);
+}
+
+.dd-face-peach {
+  background: var(--dd-peach-soft);
+  border-color: var(--dd-peach-line);
+  border-top: 4px solid var(--dd-peach-line);
+}
+
+.dd-role-tag {
+  font-family: var(--font-ui);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.dd-faces h3 {
+  font-size: 20px;
+}
+
+/* --- вечернее чтение у лампы: как это сделано --- */
+
+.dd-band-eve {
+  position: relative;
+  padding: var(--space-8) 0;
+  background:
+    radial-gradient(ellipse at 16% 0%, rgba(242, 184, 203, 0.16), transparent 46%),
+    radial-gradient(ellipse at 86% 100%, rgba(235, 196, 120, 0.14), transparent 50%),
+    linear-gradient(180deg, var(--dd-eve) 0%, var(--dd-eve-deep) 100%);
+  color: var(--dd-eve-ink);
+  border-top: 2px solid var(--dd-petal-line);
+  border-bottom: 2px solid var(--dd-petal-line);
+}
+
+body.dd-page .dd-band-eve .eyebrow {
+  background: var(--dd-brass);
+  border-color: var(--dd-brass);
+  color: var(--ink);
+}
+
+body.dd-page .dd-band-eve .section-head h2 {
+  color: var(--dd-eve-ink);
+}
+
+.dd-road {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-5);
+  counter-reset: dd-step;
+}
+
+.dd-road li {
+  position: relative;
+  padding-top: 60px;
+  counter-increment: dd-step;
+}
+
+.dd-road li::before {
+  content: counter(dd-step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--dd-brass);
+  background: rgba(235, 196, 120, 0.14);
+  color: var(--dd-eve-ink);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.dd-road li.is-wave::before {
+  background: var(--dd-petal);
+  border-color: var(--dd-petal);
+  color: var(--ink);
+}
+
+.dd-road li::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 52px;
+  right: -12px;
+  border-top: 2px dashed rgba(242, 184, 203, 0.48);
+}
+
+.dd-road li:last-child::after {
+  display: none;
+}
+
+.dd-step-state {
+  position: absolute;
+  top: 9px;
+  left: 52px;
+  padding: 1px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--dd-eve-deep);
+  border: 1px solid rgba(235, 196, 120, 0.65);
+  color: var(--dd-brass);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  z-index: 1;
+}
+
+.dd-road li.is-wave .dd-step-state {
+  border-color: var(--dd-petal);
+  color: var(--dd-petal);
+}
+
+.dd-road h3 {
+  font-size: 19px;
+  color: var(--dd-eve-ink);
+}
+
+.dd-road p {
+  margin-top: var(--space-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  line-height: 1.55;
+  color: var(--dd-eve-soft);
+}
+
+/* --- дневник и ленты --- */
+
+.dd-posts {
+  max-width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(min(460px, 100%), 1fr));
+  gap: var(--space-5);
+}
+
+body.dd-page .post {
+  background-color: var(--card);
+  background-image: var(--dd-margin-bg);
+  border: 1.5px solid var(--line);
+  border-radius: var(--dd-round);
+  padding: var(--space-5) var(--space-5) var(--space-5) 30px;
+  box-shadow: var(--dd-sheet-shadow);
+  display: flex;
+  flex-direction: column;
+}
+
+body.dd-page .post .post-body {
+  margin-bottom: var(--space-3);
+}
+
+body.dd-page .post .chip {
+  border: 1.5px solid var(--dd-petal-line);
+  border-radius: var(--radius-pill);
+  background: var(--dd-petal-soft);
+  color: var(--ink);
+}
+
+body.dd-page .post .taglist {
+  margin-top: auto;
+  align-items: flex-start;
+  align-content: flex-start;
+}
+
+body.dd-page .post .tag,
+body.dd-page .feed .tag {
+  border-color: var(--line);
+  background: var(--paper);
+}
+
+.dd-follow-wrap {
+  margin-top: var(--space-7);
+}
+
+.dd-follow-head {
+  margin-bottom: var(--space-4);
+}
+
+body.dd-page .feeds {
+  gap: var(--space-4);
+}
+
+body.dd-page .feed {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: var(--dd-round);
+  box-shadow: 0 2px 0 rgba(50, 36, 44, 0.05);
+}
+
+body.dd-page .feed-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 4px 0;
+  color: var(--accent-deep);
+  font-weight: 700;
+}
+
+body.dd-page .feed-links a:hover {
+  color: var(--ink);
+}
+
+/* --- вопросы --- */
+
+.dd-faq {
+  max-width: var(--measure);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.dd-faq details {
+  border: 1.5px solid var(--line);
+  border-radius: var(--dd-round);
+  background-color: var(--card);
+  padding: 0 var(--space-5);
+  transition: box-shadow 180ms var(--ease), border-color 180ms var(--ease);
+}
+
+.dd-faq details[open] {
+  border-color: var(--dd-petal-line);
+  box-shadow: var(--dd-sheet-shadow);
+}
+
+.dd-faq summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 56px;
+  padding: var(--space-3) 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dd-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.dd-faq summary::after {
+  content: "+";
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--dd-petal-line);
+  background: var(--dd-petal-soft);
+  font-family: var(--font-ui);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent-deep);
+}
+
+.dd-faq details[open] summary::after {
+  content: "\2212";
+  background: var(--dd-lilac-soft);
+  border-color: var(--dd-lilac-line);
+  color: var(--ink);
+}
+
+.dd-faq details p {
+  padding-bottom: var(--space-4);
+  color: var(--ink-soft);
+}
+
+/* --- подвал --- */
+
+body.dd-page .foot {
+  margin-top: 0;
+  background: var(--paper);
+  border-top: 0;
+}
+
+body.dd-page .foot-support a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+/* --- адаптивность --- */
+
+@media (max-width: 1160px) {
+  .dd-nav {
+    gap: 0;
+    font-size: 13px;
+  }
+
+  .dd-nav a {
+    padding: 6px 7px;
+  }
+}
+
+@media (max-width: 1020px) {
+  .dd-top {
+    position: static;
+  }
+
+  .dd-nav {
+    display: none;
+  }
+
+  .dd-road {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-5);
+  }
+
+  .dd-road li::after {
+    display: none;
+  }
+
+  .dd-faces {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dd-fund-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dd-fund-grid .dd-card-featured {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 920px) {
+  .dd-opening .wrap,
+  .dd-with-art {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .dd-hero-art {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .dd-section-art {
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  .dd-facts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .dd-videos,
+  .dd-status-cards,
+  .dd-share,
+  .dd-support {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dd-share-col + .dd-share-col {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1.5px dashed var(--dd-petal-line);
+    padding-top: var(--space-5);
+  }
+}
+
+@media (max-width: 760px) {
+  .dd-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .dd-stat {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "num pre"
+      "num label";
+    align-items: center;
+    column-gap: var(--space-4);
+    padding: var(--space-4) var(--space-5) var(--space-4) 30px;
+  }
+
+  .dd-stat small {
+    grid-area: pre;
+    align-self: end;
+  }
+
+  .dd-stat strong {
+    grid-area: num;
+    margin: 0;
+    font-size: 44px;
+  }
+
+  .dd-stat span {
+    grid-area: label;
+    align-self: start;
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 620px) {
+  .dd-section,
+  .dd-band-eve {
+    padding: var(--space-7) 0;
+  }
+
+  .dd-opening .wrap {
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-5);
+  }
+
+  .dd-top .wrap {
+    gap: var(--space-2);
+    padding: 0 var(--space-4);
+  }
+
+  .dd-brand {
+    font-size: 17px;
+    gap: 6px;
+  }
+
+  .dd-brand-badge {
+    width: 28px;
+    height: 28px;
+  }
+
+  .dd-brand-badge svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  body.dd-page .lang a,
+  body.dd-page .lang span {
+    padding: 6px 9px;
+    font-size: 13px;
+  }
+
+  .dd-hero-art {
+    padding: 0 0 0 0;
+  }
+
+  .dd-note-tag {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    display: inline-block;
+    max-width: calc(100% - 20px);
+    white-space: normal;
+    margin-top: -12px;
+    margin-left: 10px;
+    transform: none;
+  }
+
+  .dd-page-edge {
+    height: 40px;
+  }
+
+  .dd-stats-wrap {
+    margin-top: -8px;
+  }
+
+  .dd-fund-grid,
+  .dd-faces {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dd-road {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .dd-road li {
+    padding-top: 0;
+    padding-left: 58px;
+    min-height: 42px;
+  }
+
+  .dd-step-state {
+    position: static;
+    display: inline-block;
+    margin-bottom: var(--space-2);
+  }
+
+  .dd-road li::after {
+    display: block;
+    top: 50px;
+    bottom: -18px;
+    left: 20px;
+    right: auto;
+    border-top: 0;
+    border-left: 2px dashed rgba(242, 184, 203, 0.48);
+  }
+
+  .dd-road li:last-child::after {
+    display: none;
+  }
+
+  .dd-table-wrap {
+    padding: var(--space-3) 12px;
+  }
+
+  .dd-table {
+    font-size: 13px;
+  }
+
+  .dd-table thead {
+    display: none;
+  }
+
+  .dd-table,
+  .dd-table caption,
+  .dd-table tbody,
+  .dd-table tr,
+  .dd-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .dd-table tbody tr {
+    padding: 12px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .dd-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .dd-table td {
+    padding: 2px 0;
+    border-bottom: 0;
+  }
+
+  .dd-table td:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+    margin-bottom: 4px;
+  }
+
+  .dd-table td:nth-child(2) {
+    color: var(--ink-soft);
+    font-size: 12px;
+  }
+
+  .dd-table td:nth-child(3) {
+    margin: 6px 0 4px;
+  }
+
+  .dd-native {
+    font-size: 15px;
+  }
+
+  .dd-table .dd-pill {
+    white-space: normal;
+    line-height: 1.25;
+    padding: 3px 8px;
+  }
+
+  .dd-demo-box,
+  .dd-share,
+  .dd-support {
+    padding: var(--space-5) var(--space-5) var(--space-5) 30px;
+  }
+
+  .dd-share {
+    padding-left: var(--space-5);
+  }
+
+  .dd-faq details {
+    padding: 0 var(--space-4);
+  }
+
+  .dd-faq summary {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 560px) {
+  .dd-page #main .wrap,
+  .dd-page .foot .wrap {
+    padding-left: 14px;
+    padding-right: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body.dd-page .button,
+  .dd-nav a,
+  .dd-chip,
+  .dd-brand-badge,
+  .dd-faq details {
+    transition: none;
+  }
+
+  body.dd-page .button:hover,
+  body.dd-page .button:active,
+  .dd-chip:hover,
+  .dd-brand:hover .dd-brand-badge {
+    transform: none;
+  }
+}
